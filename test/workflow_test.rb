@@ -139,7 +139,7 @@ class WorkflowTest < Minitest::Test
   def test_dependency_audit_workflow_contract
     workflow = YAML.safe_load_file(File.join(ROOT, ".github/workflows/dependency-audit.yml"))
     events = workflow.fetch("on")
-    assert_equal ["23 1 * * *"], events.fetch("schedule").map { |entry| entry.fetch("cron") }
+    refute events.key?("schedule")
     assert_equal(
       {
         "inputs" => {

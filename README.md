@@ -173,9 +173,9 @@ push/PR той же командой `mise run check`. Push/PR требуют о
 ## Регулярный аудит frontend-зависимостей
 
 Workflow [Frontend dependency audit](.github/workflows/dependency-audit.yml)
-запускает только `npm audit` для `frontend/`: ежедневно по cron `23 1 * * *`
-(01:23 UTC) и вручную через **Actions → Frontend dependency audit → Run workflow**
-из основной ветки. Ручной запуск принимает `mode`: `real` (по умолчанию)
+запускает только `npm audit` для `frontend/` вручную через
+**Actions → Frontend dependency audit → Run workflow**
+из основной ветки (без cron). Ручной запуск принимает `mode`: `real` (по умолчанию)
 выполняет аудит lockfile, а `training` использует отдельную синтетическую
 фикстуру `test/fixtures/npm-audit-training.json` и не подменяет реальные данные.
 
